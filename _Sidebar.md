@@ -1,6 +1,13 @@
+## Processo
+
+[DoR e DoD](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Processo)
+
+
+
 ## DevOps
 
 [Deploy Automático](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Deploy-Automático)
 
 
 [Automação de CI](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Automação-de-CI)
+
