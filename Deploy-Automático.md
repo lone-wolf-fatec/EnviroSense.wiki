@@ -130,4 +130,4 @@ A infraestrutura do EnviroSense no Azure é organizada em camadas de rede para p
 
 **Controle de acesso** — as credenciais sensíveis (senhas de banco, tokens de API, chave JWT) são armazenadas no **Azure Key Vault** e injetadas nas aplicações em tempo de execução. Nenhuma variável sensível fica no código ou na imagem Docker.
 
-**Azure Active Directory** — controla quem tem acesso ao painel de gerenciamento da infraestrutura. Cada membro da equipe tem permissões mínimas necessárias para sua função, seguindo o princípio de least privilege.
+**Azure Active Directory** — controla quem tem acesso ao painel de gerenciamento da infraestrutura.
