@@ -1,5 +1,3 @@
-# Automação de CI
-
 ## Automação do Ciclo de Desenvolvimento (CI)
 
 O EnviroSense utiliza **GitHub Actions** para automatizar o ciclo de desenvolvimento, garantindo que o código enviado ao repositório esteja funcional, padronizado e pronto para entrega contínua.
