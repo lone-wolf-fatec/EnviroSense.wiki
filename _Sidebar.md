@@ -16,3 +16,6 @@
 
 [Automação de CI](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Automação-de-CI)
 
+
+[Testes Unitários](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Testes-Unitários)
+
