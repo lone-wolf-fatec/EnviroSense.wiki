@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Deploy Automático — EnviroSense</h1>
+<!--StartFragment--><html><head></head><body>
 <h2>Infraestrutura e Deploy na Microsoft Azure</h2>
 <hr>
 <h2>Por que Azure?</h2>
