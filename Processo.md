@@ -1,4 +1,4 @@
-# DoR e DoD — EnviroSense
+# DoR e DoD
 
 ## DoR — Definition of Ready
 ### O que precisa estar pronto antes de começar uma tarefa
