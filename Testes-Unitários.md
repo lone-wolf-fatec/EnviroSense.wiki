@@ -1,75 +1,36 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
-<h2>O que são testes unitários</h2>
-<p>Testes unitários verificam funções isoladas do sistema — sem banco de dados, sem servidor, sem frontend. Cada teste chama uma função com um valor de entrada e verifica se o resultado é o esperado.</p>
-<p>No EnviroSense, os testes verificam as <strong>regras de negócio</strong> — as decisões que o código toma para garantir que os dados das estações meteorológicas sejam válidos e consistentes.</p>
-<hr>
-<h2>Por que testar regras de negócio</h2>
-<p>Imagine que a Defesa Civil recebe um alerta com severidade inválida, ou que um sensor envia uma leitura com fator zero — o sistema calcularia valores incorretos e poderia gerar alertas falsos em situações críticas.</p>
-<p>Os testes garantem que essas situações são bloqueadas antes de chegar ao banco de dados — e que qualquer alteração futura no código que quebre essas regras seja detectada automaticamente pelo CI.</p>
-<hr>
-<h2>Estrutura dos arquivos</h2>
-<pre><code>backend/
-├── regras/
-│   ├── calculos.js     ← regra de cálculo das medições
-│   ├── tipos.js        ← regras de validação dos tipos de parâmetro
-│   ├── parametros.js   ← regras de vinculação de tipos às estações
-│   ├── alertas.js      ← regras de disparo e validação de alertas
-│   ├── usuarios.js     ← regras de controle de acesso de usuários
-│   └── auth.js         ← regras de autenticação JWT
-└── tests/
-    ├── task01_login.test.js
-    ├── task02_usuarios.test.js
-    ├── task04_estacoes.test.js
-    └── task12_alertas.test.js
-</code></pre>
-<p>A pasta <code>regras/</code> contém as funções com as regras de negócio. A pasta <code>tests/</code> contém os testes organizados por história de usuário do backlog.</p>
-<hr>
-<h2>Como rodar os testes</h2>
-<pre><code class="language-bash">cd backend
-npm install
-npm test
-</code></pre>
-<p>O resultado esperado:</p>
-<pre><code>PASS tests/task01_login.test.js
-PASS tests/task02_usuarios.test.js
-PASS tests/task04_estacoes.test.js
-PASS tests/task12_alertas.test.js
+<!--StartFragment--><html><head></head><body><h1>Testes Unitários</h1>
+<h2>1. O que é um Teste Unitário?</h2>
+<p>Um teste unitário é um código que verifica automaticamente se uma unidade isolada do sistema, como uma função ou módulo, se comporta exatamente como esperado. O teste chama a função com entradas conhecidas e verifica se a saída é a esperada, sem depender de banco de dados, rede ou qualquer serviço externo. Martin Fowler descreve com a metáfora do duende malicioso: um bom conjunto de testes nunca permitiria que um duende causasse algum dano sem que um teste ficasse vermelho. Qualquer modificação incorreta no código é detectada imediatamente pelos testes antes de chegar à produção no Azure.</p>
+<h2>2. Por que Usar Testes Unitários?</h2>
+<ul>
+<li>Detectar bugs cedo: erros encontrados durante o desenvolvimento custam muito menos para corrigir do que erros encontrados em produção no Azure App Service.</li>
+<li>Documentação viva: os testes descrevem exatamente o que cada função deve fazer, servindo como documentação sempre atualizada e executável.</li>
+<li>Refatoração segura: com testes cobrindo o código, é possível reorganizar e melhorar o código sem medo de quebrar funcionalidades existentes.</li>
+<li>Pré-requisito para CI: testes automatizados são a base da Integração Contínua. Sem eles, o pipeline ci.yml não tem como verificar a saúde do código a cada commit.</li>
+<li>Confiança no deploy: um pipeline que passa nos testes antes do deploy garante que o Azure App Service receba sempre código funcional.</li>
+</ul>
+<h2>3. Problemas Reais que Podem Surgir em Cada Camada</h2>
+<p>Todas as seis camadas do EnviroSense têm problemas reais que testes unitários podem detectar antes de chegarem à produção.</p>
 
-Tests: 20 passed, 20 total
-</code></pre>
-<hr>
-<h2>Os 20 testes organizados por task</h2>
-<h3>Task 01 — Login com JWT</h3>
-<p><em>Como administrador, quero fazer login com e-mail e senha</em></p>
-
-# | Teste | O que verifica
+Camada | Problemas que podem surgir | O que o teste verifica
 -- | -- | --
-18 | token expirado lança erro | token inválido retorna 401
-19 | público não pode fazer ação de admin | nível público bloqueado
-20 | senha errada lança erro | autenticação incorreta bloqueada
+Apresentação — React + Vite | Componente renderiza com dados errados. Gráfico Chart.js não aparece quando deveria. Select de estação não filtra as medições corretamente. | Renderização correta dos componentes, eventos de clique, atualização de estado e exibição condicional de elementos.
+Negócio — Node.js + Express | Autenticação falha silenciosamente. Usuário sem permissão acessa rota de admin. Alerta não é disparado mesmo com valor extremo. | Rotas da API, autenticação JWT, validação de dados e controle de acesso por nível de usuário.
+Dados Relacional — PostgreSQL | Query retorna campos errados. INSERT salva valor nulo sem avisar. JOIN entre tabelas traz dados de estação errada. | Queries SQL com mocks verificando que os comandos corretos são chamados com os parâmetros esperados.
+Dados Não Estruturado — MongoDB | Log salvo com formato incorreto. Sessão não encontrada por erro de chave. Documento retornado sem os campos esperados. | Operações no MongoDB com mocks verificando formato dos documentos salvos e buscas por chave.
+Dispositivo — Python simulador | Gera valor fora da faixa do sensor. Publica payload com campo faltando. Não renova o token corretamente ao fazer login. | Geração de valores dentro das faixas corretas por parâmetro, formato do payload MQTT e renovação de token.
+Mensageria — MQTT | Payload publicado com uid errado. Parâmetro com nome diferente do esperado pelo receptor. Mensagem perdida sem confirmação. | Publicação com mock do broker verificando uid, nome do parâmetro, valor numérico e confirmação de entrega.
+Receptor — Python receptor.py | Valor salvo errado no PostgreSQL. Alerta não escalado para crítico. Estação não encontrada pelo uid. Histórico não registrado. | Detecção do tipo de parâmetro, lógica de escalamento de alertas, verificação dos limites e salvamento no histórico permanente.
 
 
-<hr>
-<h2>Por que esses testes foram escolhidos</h2>
-<p><strong>Cálculo de medição (testes 1 a 4)</strong> — é a regra mais crítica do sistema. Se o fator for zero ou o resultado for inválido, todos os dados das estações ficam comprometidos. A Defesa Civil tomaria decisões com base em valores errados.</p>
-<p><strong>Tipos e Parâmetros (testes 5 a 10)</strong> — garantem que os tipos de parâmetro cadastrados são válidos antes de chegarem ao banco, e que a mesma combinação de estação e tipo não seja duplicada.</p>
-<p><strong>Alertas (testes 11 a 13)</strong> — garantem que alertas só sejam criados com severidade válida, sempre vinculados a uma estação, e que alertas já resolvidos não continuem disparando.</p>
-<p><strong>Usuários e Auth (testes 14 a 20)</strong> — protegem o controle de acesso: nível inválido, exclusão do próprio usuário e do admin principal são bloqueados, e tokens inválidos ou expirados são rejeitados.</p>
-<hr>
-<h2>Integração com o CI</h2>
-<p>Os testes rodam automaticamente a cada push na branch <code>main</code> via <strong>GitHub Actions</strong>. O arquivo <code>.github/workflows/ci.yml</code> executa <code>npm test</code> no backend antes de fazer o deploy no Azure.</p>
-<p>Se qualquer regra de negócio for quebrada por uma alteração no código, o CI falha e bloqueia o deploy — o site em produção nunca recebe código com regras violadas.</p>
-<pre><code>push na main
-    ↓
-GitHub Actions
-    ↓
-npm test → 20 testes passam ✅
-    ↓
-deploy no Azure ✅
-</code></pre>
-<hr>
-<p><em>EnviroSense · Fatec São José dos Campos · DSM 4º Semestre · 2026-1</em></p></body></html><!--EndFragment-->
+<h2>6. Camadas de Maior Impacto quando Falham</h2>
+<p>Todas as camadas têm riscos reais, mas duas têm impacto maior quando falham:</p>
+<ul>
+<li>Negócio (Node.js + Express): concentra autenticação, controle de acesso e lógica de alertas. Um bug aqui afeta todos os usuários do sistema hospedado no Azure App Service simultaneamente.</li>
+<li>Receptor (receptor.py): é o coração do fluxo IoT. Um erro no processamento das mensagens MQTT significa medições perdidas ou alertas não disparados no Azure PostgreSQL, comprometendo diretamente a missão do sistema de monitoramento.</li>
+</ul>
+<p>As demais camadas também devem ser testadas: um bug no simulador pode inundar o banco com valores inválidos, um erro no frontend pode exibir dados de estação errada no Dashboard, e uma falha na camada de dados pode retornar medições de outra estação para o usuário. Testar todas as camadas é a única forma de garantir que o sistema funcione corretamente de ponta a ponta, do sensor ao gráfico no navegador.</p></body></html><!--EndFragment-->
 </body>
 </html>
