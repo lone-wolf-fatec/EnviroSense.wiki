@@ -19,3 +19,5 @@
 
 [Testes Unitários](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Testes-Unitários)
 
+
+[Justificativa do Uso do Microsoft Azure](https://github.com/lone-wolf-fatec/EnviroSense/wiki/Justificativa-do-Uso-do-Microsoft-Azure)
